@@ -1,0 +1,80 @@
+export const studentsData = [
+  {
+    id: 'u4',
+    name: 'Pranavi Sai',
+    rollNumber: '24B61A4524',
+    department: 'Computer Science',
+    email: 'pranavi@iit.edu',
+    phone: '+91-9876543210',
+    attendancePercentage: 92,
+    totalSessions: 45,
+    presentSessions: 41,
+    lastAttendance: new Date(Date.now() - 25 * 60 * 1000),
+    status: 'active'
+  },
+  {
+    id: 'u5',
+    name: 'Narendra',
+    rollNumber: '25B65A4505',
+    department: 'Computer Science',
+    email: 'narendra@iit.edu',
+    phone: '+91-9876543211',
+    attendancePercentage: 88,
+    totalSessions: 45,
+    presentSessions: 40,
+    lastAttendance: new Date(Date.now() - 20 * 60 * 1000),
+    status: 'active'
+  },
+  {
+    id: 'u6',
+    name: 'Sidhartha',
+    rollNumber: '25B65A4502',
+    department: 'Computer Science',
+    email: 'sidhartha@iit.edu',
+    phone: '+91-9876543212',
+    attendancePercentage: 85,
+    totalSessions: 45,
+    presentSessions: 38,
+    lastAttendance: new Date(Date.now() - 5 * 60 * 1000),
+    status: 'active'
+  },
+  {
+    id: 'u7',
+    name: 'Manasa',
+    rollNumber: '24B61A4506',
+    department: 'Computer Science',
+    email: 'manasa@iit.edu',
+    phone: '+91-9876543213',
+    attendancePercentage: 95,
+    totalSessions: 45,
+    presentSessions: 43,
+    lastAttendance: new Date(Date.now() - 15 * 60 * 1000),
+    status: 'active'
+  },
+  {
+    id: 'u8',
+    name: 'Ganesh',
+    rollNumber: '24B61A4534',
+    department: 'Computer Science',
+    email: 'ganesh@iit.edu',
+    phone: '+91-9876543214',
+    attendancePercentage: 78,
+    totalSessions: 45,
+    presentSessions: 35,
+    lastAttendance: new Date(Date.now() - 30 * 60 * 1000),
+    status: 'active'
+  },
+  {
+    id: 'u9',
+    name: 'Chandra Sekhar',
+    rollNumber: '25B65A4501',
+    department: 'Computer Science',
+    email: 'chandrashakar@iit.edu',
+    phone: '+91-9876543215',
+    attendancePercentage: 82,
+    totalSessions: 45,
+    presentSessions: 37,
+    lastAttendance: new Date(Date.now() - 10 * 60 * 1000),
+    status: 'active'
+  }
+];
