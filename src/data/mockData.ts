@@ -48,6 +48,9 @@ const now = new Date();
 const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
 const lastWeek = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
 
+// Helper function to get user data by ID
+const getUserById = (id: string) => mockUsers.find(user => user.id === id);
+
 export const mockSessions: Session[] = [
   {
     id: 'sess1',
@@ -263,31 +266,31 @@ export const mockSessions: Session[] = [
 
 export const mockAttendanceRecords: AttendanceRecord[] = [
   // Session 1 - Data Structures
-  { id: 'ar1', sessionId: 'sess1', studentId: 'u4', studentName: 'Pranavi Sai', rollNumber: '24B61A4524', department: 'Computer Science', markedAt: new Date(now.getTime() - 25 * 60 * 1000), status: 'present', verificationMethod: 'qr', ipAddress: '192.168.1.100', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', deviceFingerprint: 'abc123def456', isProxyDetected: false, redirectUrl: 'https://attendance.iit.edu/success' },
-  { id: 'ar2', sessionId: 'sess1', studentId: 'u5', studentName: 'Narendra', rollNumber: '25B65A4505', department: 'Computer Science', markedAt: new Date(now.getTime() - 20 * 60 * 1000), status: 'present', verificationMethod: 'qr', ipAddress: '192.168.1.101', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36', deviceFingerprint: 'def456ghi789', isProxyDetected: false, redirectUrl: 'https://attendance.iit.edu/success' },
-  { id: 'ar3', sessionId: 'sess1', studentId: 'u6', studentName: 'Sidhartha', rollNumber: '25B65A4502', department: 'Computer Science', markedAt: new Date(now.getTime() - 5 * 60 * 1000), status: 'late', verificationMethod: 'qr', ipAddress: '192.168.1.102', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 14_6 like Mac OS X) AppleWebKit/605.1.15', deviceFingerprint: 'ghi789jkl012', isProxyDetected: false, redirectUrl: 'https://attendance.iit.edu/success' },
-  { id: 'ar7', sessionId: 'sess1', studentId: 'u7', studentName: 'Manasa', rollNumber: '24B61A4506', department: 'Computer Science', markedAt: new Date(now.getTime() - 15 * 60 * 1000), status: 'present', verificationMethod: 'qr', ipAddress: '192.168.1.103', userAgent: 'Mozilla/5.0 (Android 11; Mobile; rv:68.0) Gecko/68.0 Firefox/88.0', deviceFingerprint: 'jkl012mno345', isProxyDetected: false, redirectUrl: 'https://attendance.iit.edu/success' },
-  { id: 'ar8', sessionId: 'sess1', studentId: 'u8', studentName: 'Ganesh', rollNumber: '24B61A4534', department: 'Computer Science', markedAt: new Date(now.getTime() - 10 * 60 * 1000), status: 'absent', verificationMethod: 'qr', ipAddress: '203.0.113.1', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', deviceFingerprint: 'mno345pqr678', isProxyDetected: true, redirectUrl: 'https://attendance.iit.edu/proxy-detected' },
-  { id: 'ar9', sessionId: 'sess1', studentId: 'u9', studentName: 'Chandra Sekhar', rollNumber: '25B65A4501', department: 'Computer Science', markedAt: new Date(now.getTime() - 8 * 60 * 1000), status: 'present', verificationMethod: 'qr', ipAddress: '192.168.1.104', userAgent: 'Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36', deviceFingerprint: 'pqr678stu901', isProxyDetected: false, redirectUrl: 'https://attendance.iit.edu/success' },
+  { id: 'ar1', sessionId: 'sess1', studentId: 'u4', studentName: getUserById('u4')?.name || 'Unknown', rollNumber: getUserById('u4')?.rollNumber || 'N/A', department: getUserById('u4')?.department || 'Unknown', markedAt: new Date(now.getTime() - 25 * 60 * 1000), status: 'present', verificationMethod: 'qr', ipAddress: '192.168.1.100', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', deviceFingerprint: 'abc123def456', isProxyDetected: false, redirectUrl: 'https://attendance.iit.edu/success' },
+  { id: 'ar2', sessionId: 'sess1', studentId: 'u5', studentName: getUserById('u5')?.name || 'Unknown', rollNumber: getUserById('u5')?.rollNumber || 'N/A', department: getUserById('u5')?.department || 'Unknown', markedAt: new Date(now.getTime() - 20 * 60 * 1000), status: 'present', verificationMethod: 'qr', ipAddress: '192.168.1.101', userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36', deviceFingerprint: 'def456ghi789', isProxyDetected: false, redirectUrl: 'https://attendance.iit.edu/success' },
+  { id: 'ar3', sessionId: 'sess1', studentId: 'u6', studentName: getUserById('u6')?.name || 'Unknown', rollNumber: getUserById('u6')?.rollNumber || 'N/A', department: getUserById('u6')?.department || 'Unknown', markedAt: new Date(now.getTime() - 5 * 60 * 1000), status: 'late', verificationMethod: 'qr', ipAddress: '192.168.1.102', userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 14_6 like Mac OS X) AppleWebKit/605.1.15', deviceFingerprint: 'ghi789jkl012', isProxyDetected: false, redirectUrl: 'https://attendance.iit.edu/success' },
+  { id: 'ar7', sessionId: 'sess1', studentId: 'u7', studentName: getUserById('u7')?.name || 'Unknown', rollNumber: getUserById('u7')?.rollNumber || 'N/A', department: getUserById('u7')?.department || 'Unknown', markedAt: new Date(now.getTime() - 15 * 60 * 1000), status: 'present', verificationMethod: 'qr', ipAddress: '192.168.1.103', userAgent: 'Mozilla/5.0 (Android 11; Mobile; rv:68.0) Gecko/68.0 Firefox/88.0', deviceFingerprint: 'jkl012mno345', isProxyDetected: false, redirectUrl: 'https://attendance.iit.edu/success' },
+  { id: 'ar8', sessionId: 'sess1', studentId: 'u8', studentName: getUserById('u8')?.name || 'Unknown', rollNumber: getUserById('u8')?.rollNumber || 'N/A', department: getUserById('u8')?.department || 'Unknown', markedAt: new Date(now.getTime() - 10 * 60 * 1000), status: 'absent', verificationMethod: 'qr', ipAddress: '203.0.113.1', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36', deviceFingerprint: 'mno345pqr678', isProxyDetected: true, redirectUrl: 'https://attendance.iit.edu/proxy-detected' },
+  { id: 'ar9', sessionId: 'sess1', studentId: 'u9', studentName: getUserById('u9')?.name || 'Unknown', rollNumber: getUserById('u9')?.rollNumber || 'N/A', department: getUserById('u9')?.department || 'Unknown', markedAt: new Date(now.getTime() - 8 * 60 * 1000), status: 'present', verificationMethod: 'qr', ipAddress: '192.168.1.104', userAgent: 'Mozilla/5.0 (Linux; Android 10; SM-G975F) AppleWebKit/537.36', deviceFingerprint: 'pqr678stu901', isProxyDetected: false, redirectUrl: 'https://attendance.iit.edu/success' },
 
   // Session 2 - Operating Systems
-  { id: 'ar4', sessionId: 'sess2', studentId: 'u4', studentName: 'Pranavi Sai', rollNumber: '24B61A4524', department: 'Computer Science', markedAt: new Date(yesterday.getTime() + 5 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
-  { id: 'ar5', sessionId: 'sess2', studentId: 'u5', studentName: 'Narendra', rollNumber: '25B65A4505', department: 'Computer Science', markedAt: new Date(yesterday.getTime() + 10 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
-  { id: 'ar10', sessionId: 'sess2', studentId: 'u6', studentName: 'Sidhartha', rollNumber: '25B65A4502', department: 'Computer Science', markedAt: new Date(yesterday.getTime() + 15 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
-  { id: 'ar11', sessionId: 'sess2', studentId: 'u7', studentName: 'Manasa', rollNumber: '24B61A4506', department: 'Computer Science', markedAt: new Date(yesterday.getTime() + 20 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
-  { id: 'ar12', sessionId: 'sess2', studentId: 'u8', studentName: 'Ganesh', rollNumber: '24B61A4534', department: 'Computer Science', markedAt: new Date(yesterday.getTime() + 25 * 60 * 1000), status: 'late', verificationMethod: 'qr' },
-  { id: 'ar13', sessionId: 'sess2', studentId: 'u9', studentName: 'Chandra Sekhar', rollNumber: '25B65A4501', department: 'Computer Science', markedAt: new Date(yesterday.getTime() + 30 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
+  { id: 'ar4', sessionId: 'sess2', studentId: 'u4', studentName: getUserById('u4')?.name || 'Unknown', rollNumber: getUserById('u4')?.rollNumber || 'N/A', department: getUserById('u4')?.department || 'Unknown', markedAt: new Date(yesterday.getTime() + 5 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
+  { id: 'ar5', sessionId: 'sess2', studentId: 'u5', studentName: getUserById('u5')?.name || 'Unknown', rollNumber: getUserById('u5')?.rollNumber || 'N/A', department: getUserById('u5')?.department || 'Unknown', markedAt: new Date(yesterday.getTime() + 10 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
+  { id: 'ar10', sessionId: 'sess2', studentId: 'u6', studentName: getUserById('u6')?.name || 'Unknown', rollNumber: getUserById('u6')?.rollNumber || 'N/A', department: getUserById('u6')?.department || 'Unknown', markedAt: new Date(yesterday.getTime() + 15 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
+  { id: 'ar11', sessionId: 'sess2', studentId: 'u7', studentName: getUserById('u7')?.name || 'Unknown', rollNumber: getUserById('u7')?.rollNumber || 'N/A', department: getUserById('u7')?.department || 'Unknown', markedAt: new Date(yesterday.getTime() + 20 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
+  { id: 'ar12', sessionId: 'sess2', studentId: 'u8', studentName: getUserById('u8')?.name || 'Unknown', rollNumber: getUserById('u8')?.rollNumber || 'N/A', department: getUserById('u8')?.department || 'Unknown', markedAt: new Date(yesterday.getTime() + 25 * 60 * 1000), status: 'late', verificationMethod: 'qr' },
+  { id: 'ar13', sessionId: 'sess2', studentId: 'u9', studentName: getUserById('u9')?.name || 'Unknown', rollNumber: getUserById('u9')?.rollNumber || 'N/A', department: getUserById('u9')?.department || 'Unknown', markedAt: new Date(yesterday.getTime() + 30 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
 
   // Session 3 - Machine Learning
-  { id: 'ar6', sessionId: 'sess3', studentId: 'u4', studentName: 'Pranavi Sai', rollNumber: '24B61A4524', department: 'Computer Science', markedAt: new Date(lastWeek.getTime() + 3 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
-  { id: 'ar14', sessionId: 'sess3', studentId: 'u5', studentName: 'Narendra', rollNumber: '25B65A4505', department: 'Computer Science', markedAt: new Date(lastWeek.getTime() + 8 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
-  { id: 'ar15', sessionId: 'sess3', studentId: 'u6', studentName: 'Sidhartha', rollNumber: '25B65A4502', department: 'Computer Science', markedAt: new Date(lastWeek.getTime() + 12 * 60 * 1000), status: 'absent', verificationMethod: 'qr' },
-  { id: 'ar16', sessionId: 'sess3', studentId: 'u7', studentName: 'Manasa', rollNumber: '24B61A4506', department: 'Computer Science', markedAt: new Date(lastWeek.getTime() + 15 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
-  { id: 'ar17', sessionId: 'sess3', studentId: 'u8', studentName: 'Ganesh', rollNumber: '24B61A4534', department: 'Computer Science', markedAt: new Date(lastWeek.getTime() + 18 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
-  { id: 'ar18', sessionId: 'sess3', studentId: 'u9', studentName: 'Chandra Sekhar', rollNumber: '25B65A4501', department: 'Computer Science', markedAt: new Date(lastWeek.getTime() + 20 * 60 * 1000), status: 'late', verificationMethod: 'qr' },
+  { id: 'ar6', sessionId: 'sess3', studentId: 'u4', studentName: getUserById('u4')?.name || 'Unknown', rollNumber: getUserById('u4')?.rollNumber || 'N/A', department: getUserById('u4')?.department || 'Unknown', markedAt: new Date(lastWeek.getTime() + 3 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
+  { id: 'ar14', sessionId: 'sess3', studentId: 'u5', studentName: getUserById('u5')?.name || 'Unknown', rollNumber: getUserById('u5')?.rollNumber || 'N/A', department: getUserById('u5')?.department || 'Unknown', markedAt: new Date(lastWeek.getTime() + 8 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
+  { id: 'ar15', sessionId: 'sess3', studentId: 'u6', studentName: getUserById('u6')?.name || 'Unknown', rollNumber: getUserById('u6')?.rollNumber || 'N/A', department: getUserById('u6')?.department || 'Unknown', markedAt: new Date(lastWeek.getTime() + 12 * 60 * 1000), status: 'absent', verificationMethod: 'qr' },
+  { id: 'ar16', sessionId: 'sess3', studentId: 'u7', studentName: getUserById('u7')?.name || 'Unknown', rollNumber: getUserById('u7')?.rollNumber || 'N/A', department: getUserById('u7')?.department || 'Unknown', markedAt: new Date(lastWeek.getTime() + 15 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
+  { id: 'ar17', sessionId: 'sess3', studentId: 'u8', studentName: getUserById('u8')?.name || 'Unknown', rollNumber: getUserById('u8')?.rollNumber || 'N/A', department: getUserById('u8')?.department || 'Unknown', markedAt: new Date(lastWeek.getTime() + 18 * 60 * 1000), status: 'present', verificationMethod: 'qr' },
+  { id: 'ar18', sessionId: 'sess3', studentId: 'u9', studentName: getUserById('u9')?.name || 'Unknown', rollNumber: getUserById('u9')?.rollNumber || 'N/A', department: getUserById('u9')?.department || 'Unknown', markedAt: new Date(lastWeek.getTime() + 20 * 60 * 1000), status: 'late', verificationMethod: 'qr' },
   // Add some excused records
-  { id: 'ar19', sessionId: 'sess1', studentId: 'u15', studentName: 'Lavanya', rollNumber: '24B61A4525', department: 'Computer Science', markedAt: new Date(now.getTime() - 12 * 60 * 1000), status: 'excused', verificationMethod: 'manual' },
-  { id: 'ar20', sessionId: 'sess2', studentId: 'u16', studentName: 'Radha', rollNumber: '24B61A4526', department: 'Computer Science', markedAt: new Date(yesterday.getTime() + 35 * 60 * 1000), status: 'excused', verificationMethod: 'manual' },
+  { id: 'ar19', sessionId: 'sess1', studentId: 'u15', studentName: getUserById('u15')?.name || 'Unknown', rollNumber: getUserById('u15')?.rollNumber || 'N/A', department: getUserById('u15')?.department || 'Unknown', markedAt: new Date(now.getTime() - 12 * 60 * 1000), status: 'excused', verificationMethod: 'manual' },
+  { id: 'ar20', sessionId: 'sess2', studentId: 'u16', studentName: getUserById('u16')?.name || 'Unknown', rollNumber: getUserById('u16')?.rollNumber || 'N/A', department: getUserById('u16')?.department || 'Unknown', markedAt: new Date(yesterday.getTime() + 35 * 60 * 1000), status: 'excused', verificationMethod: 'manual' },
 ];
 
 export const mockDashboardStats: DashboardStats = {
@@ -948,6 +951,61 @@ export const mockStudentFees: StudentFee[] = [
     pendingBalance: 5000,
     lastPaymentDate: new Date(now.getTime() - 1 * 24 * 60 * 60 * 1000),
     status: 'partially_paid',
+  },
+  {
+    studentId: 'u15',
+    totalFee: 50000,
+    amountPaid: 20000,
+    pendingBalance: 30000,
+    lastPaymentDate: new Date(now.getTime() - 5 * 24 * 60 * 60 * 1000),
+    status: 'partially_paid',
+  },
+  {
+    studentId: 'u16',
+    totalFee: 50000,
+    amountPaid: 50000,
+    pendingBalance: 0,
+    lastPaymentDate: new Date(now.getTime() - 12 * 24 * 60 * 60 * 1000),
+    status: 'paid',
+  },
+  {
+    studentId: 'u17',
+    totalFee: 50000,
+    amountPaid: 15000,
+    pendingBalance: 35000,
+    lastPaymentDate: new Date(now.getTime() - 8 * 24 * 60 * 60 * 1000),
+    status: 'partially_paid',
+  },
+  {
+    studentId: 'u18',
+    totalFee: 50000,
+    amountPaid: 0,
+    pendingBalance: 50000,
+    status: 'pending',
+  },
+  {
+    studentId: 'u19',
+    totalFee: 50000,
+    amountPaid: 35000,
+    pendingBalance: 15000,
+    lastPaymentDate: new Date(now.getTime() - 4 * 24 * 60 * 60 * 1000),
+    status: 'partially_paid',
+  },
+  {
+    studentId: 'u20',
+    totalFee: 50000,
+    amountPaid: 40000,
+    pendingBalance: 10000,
+    lastPaymentDate: new Date(now.getTime() - 2 * 24 * 60 * 60 * 1000),
+    status: 'partially_paid',
+  },
+  {
+    studentId: 'u21',
+    totalFee: 50000,
+    amountPaid: 50000,
+    pendingBalance: 0,
+    lastPaymentDate: new Date(now.getTime() - 11 * 24 * 60 * 60 * 1000),
+    status: 'paid',
   },
 ];
 

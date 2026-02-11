@@ -104,16 +104,16 @@ const FeeManagementPage = () => {
     return filtered;
   }, [facultyPayments, facultyStatusFilter, facultySearchTerm, getFilteredFaculty]);
 
-  // Access control - Only admin can access this page
-  const isAdmin = user?.role === 'admin';
+  // Access control - Allow admin, faculty, and student roles to access this page
+  const hasAccess = user?.role === 'admin' || user?.role === 'faculty' || user?.role === 'student';
 
-  if (!isAdmin) {
+  if (!hasAccess) {
     return (
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <AlertTriangle className="h-12 w-12 text-destructive mx-auto mb-4" />
           <h2 className="text-xl font-semibold mb-2">Access Denied</h2>
-          <p className="text-muted-foreground">Only administrators can access fee management.</p>
+          <p className="text-muted-foreground">You do not have permission to access fee management.</p>
         </div>
       </div>
     );

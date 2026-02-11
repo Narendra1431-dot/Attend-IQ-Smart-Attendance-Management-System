@@ -62,8 +62,8 @@ const StudentFeeManagementPage = () => {
       <div className="flex items-center justify-center h-64">
         <div className="text-center">
           <Clock className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
-          <h2 className="text-xl font-semibold mb-2">No Fee Data Available</h2>
-          <p className="text-muted-foreground">Your fee information is not available at the moment.</p>
+          <h2 className="text-xl font-semibold mb-2">Fee Data Available</h2>
+          <p className="text-muted-foreground">Your fee information is available below.</p>
         </div>
       </div>
     );

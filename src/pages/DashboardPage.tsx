@@ -19,7 +19,7 @@ const DashboardPage = () => {
         {/* Header */}
         <div className="text-center space-y-2">
           <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
-            📊 Dashboard 156
+            📊 Dashboard {dashboardStatsData.totalStudents}
           </h1>
           <p className="text-lg bg-gradient-to-r from-slate-600 to-slate-500 bg-clip-text text-transparent font-medium">
             Welcome back, <span className="font-semibold bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">{user?.name}</span>! 🎯
@@ -33,8 +33,8 @@ const DashboardPage = () => {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-blue-100 text-sm font-medium">👥 Total Students 156</p>
-                  <p className="text-3xl font-bold mt-2">156</p>
+                  <p className="text-blue-100 text-sm font-medium">👥 Total Students {dashboardStatsData.totalStudents}</p>
+                  <p className="text-3xl font-bold mt-2">{dashboardStatsData.totalStudents}</p>
                   <p className="text-blue-200 text-xs mt-1">Enrolled this semester</p>
                 </div>
                 <div className="text-6xl opacity-20">👨‍🎓</div>
@@ -46,8 +46,8 @@ const DashboardPage = () => {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-green-100 text-sm font-medium">📊 Active Sessions 48</p>
-                  <p className="text-3xl font-bold mt-2">48</p>
+                  <p className="text-green-100 text-sm font-medium">📊 Active Sessions {dashboardStatsData.activeSessions}</p>
+                  <p className="text-3xl font-bold mt-2">{dashboardStatsData.activeSessions}</p>
                   <p className="text-green-200 text-xs mt-1">Currently running</p>
                 </div>
                 <div className="text-6xl opacity-20">⚡</div>
@@ -59,8 +59,8 @@ const DashboardPage = () => {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-orange-100 text-sm font-medium">📈 Avg. Attendance 87.5%</p>
-                  <p className="text-3xl font-bold mt-2">87.5%</p>
+                  <p className="text-orange-100 text-sm font-medium">📈 Avg. Attendance {dashboardStatsData.averageAttendance}%</p>
+                  <p className="text-3xl font-bold mt-2">{dashboardStatsData.averageAttendance}%</p>
                   <p className="text-orange-200 text-xs mt-1">Overall performance</p>
                 </div>
                 <div className="text-6xl opacity-20">🎯</div>
@@ -72,8 +72,8 @@ const DashboardPage = () => {
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-purple-100 text-sm font-medium">📅 Total Sessions 48</p>
-                  <p className="text-3xl font-bold mt-2">48</p>
+                  <p className="text-purple-100 text-sm font-medium">📅 Total Sessions {dashboardStatsData.totalSessions}</p>
+                  <p className="text-3xl font-bold mt-2">{dashboardStatsData.totalSessions}</p>
                   <p className="text-purple-200 text-xs mt-1">This semester</p>
                 </div>
                 <div className="text-6xl opacity-20">📚</div>
@@ -105,8 +105,8 @@ const DashboardPage = () => {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-semibold text-yellow-700">💰 Fee Management ₹156000</p>
-                    <p className="text-2xl font-bold text-yellow-800 mt-2">₹156000</p>
+                    <p className="text-sm font-semibold text-yellow-700">💰 Fee Management ₹{mockFeeSummary.totalCollected}</p>
+                    <p className="text-2xl font-bold text-yellow-800 mt-2">₹{mockFeeSummary.totalCollected}</p>
                     <p className="text-xs text-yellow-600 mt-1">💎 Total Collected</p>
                   </div>
                   <div className="text-5xl">💰</div>
@@ -118,8 +118,8 @@ const DashboardPage = () => {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-semibold text-cyan-700">📆 Calendar 48</p>
-                    <p className="text-2xl font-bold text-cyan-800 mt-2">48</p>
+                    <p className="text-sm font-semibold text-cyan-700">📆 Calendar {calendarEventsData.length}</p>
+                    <p className="text-2xl font-bold text-cyan-800 mt-2">{calendarEventsData.length}</p>
                     <p className="text-xs text-cyan-600 mt-1">📅 Total Events</p>
                   </div>
                   <div className="text-5xl">📆</div>
@@ -131,8 +131,8 @@ const DashboardPage = () => {
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm font-semibold text-pink-700">📞 Contacts 156</p>
-                    <p className="text-2xl font-bold text-pink-800 mt-2">156</p>
+                    <p className="text-sm font-semibold text-pink-700">📞 Contacts {mockUsers.length}</p>
+                    <p className="text-2xl font-bold text-pink-800 mt-2">{mockUsers.length}</p>
                     <p className="text-xs text-pink-600 mt-1">👥 Total Users</p>
                   </div>
                   <div className="text-5xl">📞</div>

@@ -147,15 +147,18 @@ const getNavData = (label: string) => {
   return dataMap[label] || '';
 };
 
-const navItems = [
+const getNavItems = (userRole: string) => [
   { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard', roles: ['admin', 'faculty', 'student'] },
   { icon: QrCode, label: 'Generate QR', href: '/generate-qr', roles: ['admin', 'faculty'] },
   { icon: ScanLine, label: 'Scan QR', href: '/scan', roles: ['student'] },
   { icon: CalendarDays, label: 'Sessions', href: '/sessions', roles: ['admin', 'faculty'] },
   { icon: Users, label: 'Attendance', href: '/attendance', roles: ['admin', 'faculty', 'student'] },
-  { icon: DollarSign, label: 'Fee Management', href: '/fee-management', roles: ['admin'] },
-  { icon: DollarSign, label: 'Fee Management', href: '/faculty-fee-management', roles: ['faculty'] },
-  { icon: DollarSign, label: 'Fee Management', href: '/student-fee-management', roles: ['student'] },
+  {
+    icon: DollarSign,
+    label: 'Fee Management',
+    href: userRole === 'admin' ? '/fee-management' : userRole === 'faculty' ? '/faculty-fee-management' : '/student-fee-management',
+    roles: ['admin', 'faculty', 'student']
+  },
   { icon: BookOpen, label: 'Academics & Library', href: '/academics-library', roles: ['admin', 'faculty', 'student'] },
   { icon: BarChart3, label: 'Reports', href: '/reports', roles: ['admin', 'faculty'] },
   { icon: MessageSquare, label: 'Messages', href: '/messages', roles: ['admin', 'faculty'] },
@@ -169,7 +172,7 @@ export const Sidebar = () => {
   const location = useLocation();
   const { user, logout } = useAuth();
 
-  const filteredNavItems = navItems.filter(item => 
+  const filteredNavItems = getNavItems(user?.role || '').filter(item =>
     user && item.roles.includes(user.role)
   );
 
